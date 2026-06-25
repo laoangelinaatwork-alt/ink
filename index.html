@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐代詩人風華錄 • 國學沉浸式學習星圖</title>
+    <!-- Tailwind CSS for Responsive Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Calligraphy & Elegant Body Text -->
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@300;600;900&family=Noto+Sans+TC:wght@300;500;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for modern UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .font-calligraphy {
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #040809; /* Default Initial Early Tang Background color */
+            color: #E2E8F0;
+            transition: background-color 2.0s ease-in-out;
+        }
+        /* Classical parchment simulation styling */
+        .parchment {
+            background-color: #FAF6EF;
+            background-image: radial-gradient(#EFEAE2 1px, transparent 0), radial-gradient(#EFEAE2 1px, transparent 0);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+        }
+        /* Starry sky background effects */
+        .starry-nav {
+            background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Twinkling star animation for top navigation cluster */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .twinkling-star {
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        /* Shadow effect simulating paper layers */
+        .paper-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+        /* Smooth list rendering transitions */
+        .poet-card-enter {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+        /* Interactive Scroll unfold effect */
+        .scroll-unfold {
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Scroll scrollbars style */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cf9f5a;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden pb-12 selection:bg-amber-500/20 selection:text-amber-200">
+
+    <!-- Fullscreen backdrop Zen interaction Canvas (Water ink & falling petals) -->
+    <canvas id="zenCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Top Classical Ornamental Cloud Pattern Border -->
+    <div class="absolute top-0 left-0 w-full h-3 bg-repeat-x z-30 opacity-70" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2212%22 viewBox=%220 0 40 12%22><path d=%22M0,6 C5,1 10,1 15,6 C20,11 25,11 30,6 C35,1 40,1 40,6 L40,12 L0,12 Z%22 fill=%22%23cf9f5a%22 opacity=%220.85%22/></svg>');"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 pt-10 pb-8 space-y-8">
+        
+        <!-- Header Section -->
+        <header class="text-center py-6 space-y-3">
+            <h1 class="text-5xl sm:text-6xl font-calligraphy text-amber-200 drop-shadow-[0_2px_10px_rgba(207,159,90,0.4)] tracking-widest">唐代詩人風華錄</h1>
+            <p class="font-serif-tc text-xs sm:text-sm text-stone-400 max-w-xl mx-auto leading-relaxed">
+                知人論世 • 沉浸尋芳。彙集大唐二十八位詩史巨星之生命起落，將名句拆解融入血淚人世。
+            </p>
+        </header>
+
+        <!-- Interactive Starry Sky Timeline Navigation Slider -->
+        <nav class="starry-nav bg-stone-950/90 border border-emerald-950/60 rounded-3xl p-5 shadow-xl relative overflow-hidden">
+            <!-- Decorative twinkling lights in navbar backdrop -->
+            <div class="absolute top-2 left-10 twinkling-star text-white/40 text-xs font-serif-tc">✦</div>
+            <div class="absolute bottom-3 right-16 twinkling-star text-white/30 text-[10px] font-serif-tc">✦</div>
+            <div class="absolute top-4 right-1/4 twinkling-star text-white/50 text-xs font-serif-tc">✦</div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="flex items-center space-x-2.5">
+                    <span class="bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs px-3 py-1 rounded-full font-bold">⭐ 時空星區</span>
+                    <span class="text-xs text-stone-400 font-mono">TIMELINE MATRIX</span>
+                </div>
+                
+                <!-- Eras selector buttons -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full md:w-auto">
+                    <button onclick="switchEra('early')" id="era-btn-early" class="era-tab py-3 px-6 rounded-2xl font-serif-tc transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer border-2 border-transparent">
+                        <span class="text-base sm:text-lg font-bold flex items-center gap-1">🌌 初唐</span>
+                        <span class="text-[9px] opacity-80 font-mono">A.D. 618 - 712</span>
+                    </button>
+                    <button onclick="switchEra('high')" id="era-btn-high" class="era-tab py-3 px-6 rounded-2xl font-serif-tc transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer border-2 border-transparent">
+                        <span class="text-base sm:text-lg font-bold flex items-center gap-1">👑 盛唐</span>
+                        <span class="text-[9px] opacity-80 font-mono">A.D. 712 - 756</span>
+                    </button>
+                    <button onclick="switchEra('mid')" id="era-btn-mid" class="era-tab py-3 px-6 rounded-2xl font-serif-tc transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer border-2 border-transparent">
+                        <span class="text-base sm:text-lg font-bold flex items-center gap-1">🍂 中唐</span>
+                        <span class="text-[9px] opacity-80 font-mono">A.D. 756 - 835</span>
+                    </button>
+                    <button onclick="switchEra('late')" id="era-btn-late" class="era-tab py-3 px-6 rounded-2xl font-serif-tc transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer border-2 border-transparent">
+                        <span class="text-base sm:text-lg font-bold flex items-center gap-1">🌇 晚唐</span>
+                        <span class="text-[9px] opacity-80 font-mono">A.D. 835 - 907</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search and Random recommendation banner controls -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-stone-900/85 backdrop-blur-sm p-4 rounded-2xl border border-emerald-950/60 paper-shadow">
+            <div class="relative w-full sm:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-stone-400 text-sm"></i>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="🔍 搜尋詩人姓名或經典名句..." class="w-full bg-stone-950 border border-stone-850 rounded-xl py-2 pl-10 pr-8 text-sm focus:outline-none focus:ring-1 focus:ring-amber-500 text-stone-200 font-serif-tc">
+                <button onclick="clearSearch()" class="absolute right-3 top-3 text-stone-400 hover:text-amber-500 text-xs"><i class="fa-solid fa-circle-xmark"></i></button>
+            </div>
+            <button onclick="triggerRandomRecommendation()" class="bg-gradient-to-r from-emerald-900 to-amber-700 hover:opacity-95 text-amber-100 font-serif-tc font-bold py-2.5 px-5 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 shrink-0 cursor-pointer border border-amber-500/20">
+                <span>🎲 隨機探訪一位大唐文豪</span>
+            </button>
+            <!-- Stats overview -->
+            <div class="sm:ml-auto text-xs font-serif-tc text-stone-400">
+                當前時期共收錄：<strong id="era-count" class="text-amber-400 font-bold">0</strong> 位詩人
+            </div>
+        </div>
+
+        <!-- Poet cards listing viewport grid -->
+        <main id="poets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            <!-- Injected by JavaScript dynamically -->
+        </main>
+
+        <!-- Chinese poetry trivia arena -->
+        <section class="bg-stone-950/90 border border-amber-500/20 rounded-3xl p-6 sm:p-10 paper-shadow space-y-6 relative overflow-hidden">
+            <div class="absolute -bottom-20 -right-20 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                <!-- Header -->
+                <div class="text-center space-y-1.5">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold block"><i class="fa-solid fa-medal mr-1"></i> CLASSROOM CHALLENGE</span>
+                    <h2 class="text-3xl font-serif-tc font-black text-amber-200">大唐國學常識快問快答</h2>
+                    <p class="text-stone-400 text-xs">小測驗包含 12 題段考必備基礎與趣味難題。每題 15 秒限時答題！</p>
+                </div>
+
+                <!-- Quiz Progress state -->
+                <div class="flex justify-between items-center text-xs font-serif-tc text-stone-400">
+                    <span>關卡進度: <strong id="quiz-progress-text" class="text-amber-400">1 / 12</strong></span>
+                    <span>目前分數: <strong id="quiz-score-text" class="text-emerald-400">0 分</strong></span>
+                    <span class="flex items-center gap-1"><i class="fa-regular fa-clock text-amber-400 animate-pulse"></i> 剩餘時間: <strong id="quiz-timer" class="text-red-400 font-bold">15</strong> 秒</span>
+                </div>
+                <div class="h-1.5 bg-stone-900 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#C9A96E] to-amber-500 transition-all duration-300" style="width: 8%;"></div>
+                </div>
+
+                <!-- Active Question Box -->
+                <div id="quiz-question-card" class="bg-stone-900/70 border border-stone-850 p-5 sm:p-6 rounded-2xl shadow-inner space-y-5">
+                    <h4 id="quiz-question" class="font-serif-tc text-base sm:text-lg font-bold text-stone-200 leading-snug">
+                        1. 讀取中...
+                    </h4>
+                    
+                    <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Feedback explain panel -->
+                <div id="quiz-feedback" class="hidden p-5 rounded-xl border transition-all text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 font-bold mb-1.5">
+                        <i id="quiz-feedback-icon" class="fa-solid"></i>
+                        <span id="quiz-feedback-title">狀態</span>
+                    </div>
+                    <p id="quiz-feedback-text" class="text-stone-300 leading-relaxed"></p>
+                    <button onclick="loadNextQuizQuestion()" class="mt-4 bg-amber-700 hover:bg-amber-600 text-stone-950 font-bold py-2 px-5 rounded-lg text-xs tracking-wider transition-all flex items-center gap-1 ml-auto cursor-pointer">
+                        <span>進入下一關</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Done Result Stamp layout -->
+                <div id="quiz-complete-box" class="hidden text-center py-8 space-y-6">
+                    <div class="relative inline-block">
+                        <!-- Animated stamp badge -->
+                        <div id="quiz-achievement-stamp" class="w-24 h-24 rounded-full border-4 border-dashed border-amber-500 flex items-center justify-center text-amber-400 font-calligraphy text-2xl rotate-12 scale-150 opacity-0 transition-all duration-700 mx-auto select-none">
+                            大唐詩仙傳人
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-serif-tc font-black text-amber-200">大唐時空測驗圓滿閉幕！</h3>
+                        <p class="text-stone-300 text-sm">你的最終成績為：<strong id="quiz-final-score" class="text-amber-400 text-2xl font-black">0</strong> / 120 分</p>
+                        <p id="quiz-achievement-comment" class="text-xs text-stone-400 font-serif-tc px-4 max-w-md mx-auto leading-relaxed"></p>
+                    </div>
+                    <button onclick="resetTriviaQuiz()" class="bg-gradient-to-r from-emerald-800 to-amber-700 text-amber-100 font-bold py-2.5 px-6 rounded-xl shadow-lg hover:opacity-95 active:scale-95 transition-all text-xs inline-flex items-center gap-1.5 cursor-pointer border border-amber-500/20">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>重新挑戰大唐常識</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Classical Footer layout -->
+    <footer class="bg-stone-950 border-t border-emerald-950/60 py-10 text-center text-stone-500 text-xs z-10 relative">
+        <div class="max-w-4xl mx-auto px-4 space-y-4">
+            <div class="flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-feather-pointed text-[#C9A96E] text-lg"></i>
+                <span class="font-calligraphy text-xl tracking-wider text-stone-200">唐代詩人風華錄</span>
+            </div>
+            <p class="max-w-md mx-auto leading-relaxed text-[11px] text-stone-400">
+                專為初一語文與人文科整合自學設計。把枯燥單純的古文與生平，幻化為血肉相伴的時空星圖。
+            </p>
+            <p class="text-[10px] text-stone-600">
+                &copy; 2026 詩文學習 • Ink-Poet Web Simulation Sandbox.
+            </p>
+        </div>
+    </footer>
+
+    <!-- DATABASE & LOGIC EMBEDDED IN SCRIPT -->
+    <script>
+        const poetsData = [
+            // --- EARLY TANG (6) ---
+            {
+                id: 1,
+                name: '王勃',
+                period: '初唐',
+                life: '字子安，神童出身，六歲便能落筆成文。十六歲便考中進士封官，卻因年輕氣盛，寫下惡搞兩位王爺鬥雞遊戲的《檄英王雞》文章，惹得唐高宗大怒，遭開除流放。二十六歲南下尋父途中，路過洪州滕王閣大宴，在眾人推辭之下，他提筆一氣呵成寫就千古駢文奇蹟。可惜，渡海南行時不幸溺水而亡。',
+                mindset: '少年時代春風得意，恃才傲物。貶謫流亡後，他備嚐世態炎涼，從狂傲轉向豁達。儘管命途多舛，他仍高唱「老當益壯」，將命運之苦提煉為博大的家國與自然格局。',
+                works: '「落霞與孤鶩齊飛，秋水共長天一色。」',
+                analysis: '動靜相映，落霞與孤鶩一上一下，天水一色，開闢極境。對仗巧奪天工，色彩明麗，氣象宏闊。',
+                keywords: ['天才神童', '駢文巨星', '落水驚逝'],
+                radar: { career: 3, talent: 10, emotion: 8, hardship: 8, influence: 9.5 }
+            },
+            {
+                id: 2,
+                name: '楊炯',
+                period: '初唐',
+                life: '顯慶年間神童出身，才華出眾，卻一輩子只做著九品芝麻官。他不甘平庸，生平極度反對當時宮廷裡軟弱無力、風花雪月的虛假文風，甚至說自己「恥居王後，甘居盧前」。他將一腔才華與抱負傾注在對邊塞與軍旅的嚮往中，詩歌充滿了熱血與男兒陽剛之氣。',
+                mindset: '長期困頓基層公務員的心酸，使他從對朝廷的期盼轉向了軍旅英雄主義。他不願只在長安寫著死板的官樣文章，渴望投筆從戎、開疆拓土。',
+                works: '「寧為百夫長，勝作一書生。」',
+                analysis: '以激昂的格調高呼重武輕文，格調雄渾、節奏鏗鏘。結尾強烈反差，唱出讀書人保家衛國的傲骨。',
+                keywords: ['投筆從戎', '初唐四傑', '邊塞先聲'],
+                radar: { career: 4, talent: 8.5, emotion: 7, hardship: 6, influence: 7.5 }
+            },
+            {
+                id: 3,
+                name: '盧照鄰',
+                period: '初唐',
+                life: '字升之，青年時期曾擔任鄧王府典簽。本來風度翩翩，後來卻因政治牽連入獄，出獄後更不幸罹患了嚴重的風疾（類似風濕關節病或中風），手足殘疾，痛苦不堪。他自號「幽憂子」，遷往山中，用各種土方法嘗試治療，依然無解，最終在極度痛苦與絕望中，投水自盡。',
+                mindset: '從一名意氣風發的王府文膽，裝載著無限的錦繡前程，驟然變成疾病纏身的病患。他的詩歌由前期的長安都市繁華，轉變為晚期的哀怨、對殘障肉體的悲戚，感情痛苦到近乎撕裂。',
+                works: '「得成比目何辭死，願作鴛鴦不羨仙。」',
+                analysis: '使用經典民間意象「比目魚」與「鴛鴦」，層層遞進地宣示愛情誓言。情感真摯綿密，開創唐代愛情詩經典意象。',
+                keywords: ['幽憂子', '長安古意', '悲愴命運'],
+                radar: { career: 2, talent: 8.8, emotion: 9, hardship: 10, influence: 8 }
+            },
+            {
+                id: 4,
+                name: '駱賓王',
+                period: '初唐',
+                life: '七歲便能寫出流傳千古的《詠鵝》神童，性格豪俠。因得罪權臣被貶，徐敬業起兵討伐武則天時，他負責起草《討武曌檄》。據說武則天讀了檄文裡痛罵她的句子，不僅沒生氣，反而驚呼：「是誰流失了這樣的人才？這是宰相的過錯！」兵敗後，他不知所蹤，傳說他出家削髮為僧。',
+                mindset: '一生正直高傲，不肯向命運低頭。早年關注大自然，中年因入獄而借物抒懷，晚年起兵反叛時詩風變得極度慷慨、激憤，俠義豪爽之氣震鑠朝野。',
+                works: '「露重飛難進，風多響易沉。」',
+                analysis: '【託物言志】以病蟬自況，用「露重」和「風多」比喻官場險惡、小人作亂。運用了雙關語與象徵手法。',
+                keywords: ['詠鵝神童', '討武檄文', '神祕遁世'],
+                radar: { career: 3, talent: 9, emotion: 9, hardship: 9, influence: 8.5 }
+            },
+            {
+                id: 5,
+                name: '陳子昂',
+                period: '初唐',
+                life: '字伯玉，年輕時是個砸下重金在長安街頭「砸碎百萬名琴」只求引人看他詩集的狂人土豪。考中進士後，他敢於直諫。然而，他跟隨武三思北征契丹時，提出的絕妙戰術被拒，甚至被貶降職。他登上古幽州台看著蒼茫大地放聲大哭，回鄉後被惡霸縣令陷害，死於獄中。',
+                mindset: '早年豪橫自信，熱血救國。經過軍旅挫折後，政治理想徹底破滅。他的心境最終進入了前不見古人、後不見來者的宇宙級孤獨，將「詩骨」注入了大唐魂魄。',
+                works: '「前不見古人，後不見來者。念天地之悠悠，獨愴然而涕下！」',
+                analysis: '無拘無束、大氣悲壯。將個人仕途的孤獨，融入悠悠的天地與無盡的時間長河中，形成哲學級時空反差。',
+                keywords: ['砸琴宣詩', '初唐詩骨', '幽州淚歌'],
+                radar: { career: 2, talent: 9.5, emotion: 9, hardship: 9, influence: 9.8 }
+            },
+            {
+                id: 6,
+                name: '張若虛',
+                period: '初唐',
+                life: '江蘇揚州人，在歷史上留下的平生事跡極其神祕稀少，僅存詩兩首。但他憑藉《春江花月夜》一詩，被清代名家盛讚為「孤篇橫絕」，一舉奠定了在大唐文壇的至尊地位。他的文字如同最精美的畫卷，將春、江、花、月、夜五個元素描摹得美妙絕倫，富有哲思。',
+                mindset: '其詩流露出一種超脫世俗偏見的純淨之美，在面對自然、宇宙、愛情、時間時，他沒有過多的功名心態，而是充滿了對生命的珍惜與探索。',
+                works: '「春江潮水連海平，海上明月共潮生。」',
+                analysis: '「潮生」將明月賦予了動態生命力，天、海、月、潮連成一氣。意境唯美純淨，句法柔美，開闢了浪漫的意境。',
+                keywords: ['孤篇橫絕', '春江明月', '唯美神秘'],
+                radar: { career: 4, talent: 9.8, emotion: 10, hardship: 4, influence: 9.8 }
+            },
+
+            // --- HIGH TANG (10) ---
+            {
+                id: 7,
+                name: '李白',
+                period: '盛唐',
+                life: '字太白，號青蓮居士。他從未參加過高考（科舉），整天練劍、喝酒、求仙，二十五歲出蜀漫遊。天寶初應詔入長安任翰林供奉，他放浪形骸、傲視權貴，竟叫楊貴妃磨墨、高力士脫鞋，最終被皇帝「賜金放還」。安史之亂中他因入永王李璘幕府差點被處死。相傳他在船上喝醉為撈水中月亮溺死。',
+                mindset: '早期漫遊天下時意氣風發，充滿濟世理想；入長安後短暫得意，隨即看清官場黑暗，轉而蔑視權貴；流放途中歷經磨難，晚年詩歌多了一份蒼涼與曠達，但始終不失豪放本色。',
+                works: '「天生我材必有用，千金散盡還復來。」',
+                analysis: '想像奇崛、氣勢豪放，充滿盛唐自信與道家自由精神，浪漫主義最高成就，被譽為「詩仙」。',
+                keywords: ['謫仙', '流浪', '醉酒', '孤獨', '豪放'],
+                radar: { career: 5, talent: 10, emotion: 10, hardship: 7, influence: 10 }
+            },
+            {
+                id: 8,
+                name: '杜甫',
+                period: '盛唐',
+                life: '字子美，自號少陵野老。青年求官四處碰壁。安史之亂爆發後，他親眼目睹大唐繁華傾塌、自己最疼愛的小兒子竟然在家生生餓死。他被困在長安，後歷經千辛萬苦逃至四川，靠朋友接濟蓋了一間茅屋（杜甫草堂），一場狂風卻將屋頂吹破。晚年病弱，貧病交加死於湘江漂泊的小船上。',
+                mindset: '青年時有「會當凌絕頂」的豪情壯志；中年歷經戰亂與飢餓，心境轉化為極度的沉鬱與哀痛。他把對自己和國家的悲劇，擴大為對天下萬民、黎民百姓的悲憫。',
+                works: '「國破山河在，城春草木深。」',
+                analysis: '【以樂景寫哀情】用「山河在」的永恆反襯家國傾塌；本應生機盎然的春草，在廢墟中瘋長，更顯得淒涼無比。',
+                keywords: ['憂國詩聖', '草堂風雨', '悲憫詩史'],
+                radar: { career: 4, talent: 10, emotion: 10, hardship: 10, influence: 10 }
+            },
+            {
+                id: 9,
+                name: '王維',
+                period: '盛唐',
+                life: '字摩詰，少年得志的「高富帥」，狀元及第，能詩善畫還精通音樂。中晚年時，安史之亂爆發，他被迫在叛軍朝廷當官，事後遭到調查，雖然得以免罪，但他看淡了政治與人生，隱居於美麗的謫川莊園，終日讀經參禪、撫琴作畫，活成了半官半隱、不問俗事的仙人。',
+                mindset: '早年積極參政、求取功名。中年遭遇戰亂巨變後，心境徹底冷卻，轉向了佛教的清淨無為。他的詩空靈悠遠，宛如自然山水中的一股清泉。',
+                works: '「明月松間照，清泉石上流。」',
+                analysis: '「明月、松樹、清泉、白石」四個意象動靜互補，一白一綠，一動一靜。畫面極富詩情畫意與深邃禪宗境界。',
+                keywords: ['禪意詩佛', '畫中有詩', '謫川歸隱'],
+                radar: { career: 7, talent: 9.6, emotion: 8.5, hardship: 5.5, influence: 9.5 }
+            },
+            {
+                id: 10,
+                name: '孟浩然',
+                period: '盛唐',
+                life: '湖北襄陽人，隱居在美麗的鹿門山。四十歲時他去長安參加高考（科舉）卻落榜了。據說有一次大詩人王維請他進宮，唐玄宗突然進來，孟浩然嚇得躲到床底下。皇帝把他叫出來叫他唸一首詩，結果他唸了《歲暮歸南山》裡「不才明主棄」，皇帝聽了不高興說：「你沒求官，我哪有拋棄你？」打發他回家。',
+                mindset: '早年渴望考中當官，落榜和經歷「床底風波」後，他徹底放棄了幻想，回到故鄉山林。他的心境回歸淡泊，詩作充滿田園的悠閒與微微的感傷。',
+                works: '「春眠不覺曉，處處聞啼鳥。」',
+                analysis: '語言質樸，看似不加雕琢，實則清新脫俗。運用聽覺與視覺的交錯，將明媚、生機勃勃的春天晨景寫得極具生命力。',
+                keywords: ['田園山水', '鹿門隱逸', '高考落榜'],
+                radar: { career: 2, talent: 9, emotion: 8, hardship: 6, influence: 8.5 }
+            },
+            {
+                id: 11,
+                name: '王昌齡',
+                period: '盛唐',
+                life: '字少伯，被譽為「七絕聖手」和「詩家天子」。他脾氣剛直，一生兩次被貶到荒涼的偏遠地區。安史之亂爆發後，他回鄉避難，路過亳州時，被極度嫉妒他才華的亳州刺史閭丘曉殘忍殺害。事後，名將張鎬在問罪閭丘曉時，閭丘曉哭求說家裡還有老母要養，張鎬怒斥：「那王昌齡的老母誰來養？」當場斬殺。',
+                mindset: '大半生漂泊邊關與流放貶地。他的心境有著軍旅生活的慷慨與豪邁，也有著對戰爭給底层征夫帶來苦難的深切同情，詩歌充滿了悲壯的情懷。',
+                works: '「但使龍城飛將在，不教胡馬度陰山。」',
+                analysis: '【借古諷今】用漢代名將李廣比喻防守。通過「但使」與「不教」構成強烈假設關係，表達對良將的渴望與保家衛國的決心。',
+                keywords: ['七絕聖手', '邊塞悲歌', '無辜遇害'],
+                radar: { career: 3, talent: 9.2, emotion: 8, hardship: 8, influence: 9 }
+            },
+            {
+                id: 12,
+                name: '高適',
+                period: '盛唐',
+                life: '青年時期窮困潦倒，在宋中地區一邊種田、一邊打獵，和李白、杜甫結伴同遊。五十歲後大器晚成，在安史之亂中展現出過人的政治與軍事才華，得到皇帝的信任。一路由基層官員晉升為劍南節度使，最後甚至被封為「渤海縣侯」，是大唐詩人中極少數因戰功封侯、功成名就的特例。',
+                mindset: '前半生潦倒江湖，胸懷大志；後半生手握重兵，位極人臣。他的詩歌充滿了邊塞生活的真實、粗獷與將領的豪邁，毫無文弱書生的軟弱與哀怨。',
+                works: '「莫愁前路無知己，天下誰人不識君？」',
+                analysis: '【勸慰修辭】一掃傳統送別詩的哀戚與不捨。用設問法強烈提振士氣，語調豪邁高亢，充滿對友人的無限期許。',
+                keywords: ['大器晚成', '功成封侯', '豪邁邊塞'],
+                radar: { career: 9, talent: 8.8, emotion: 8, hardship: 5, influence: 8.5 }
+            },
+            {
+                id: 13,
+                name: '岑參',
+                period: '盛唐',
+                life: '荊州江陵人，出身官宦名門卻早年家道中落。考中進士後，他毅然決然選擇了投筆從戎，兩次跟隨名將安西節度使高仙芝、封常清出塞，在荒涼寒冷的西域邊防工作多年。他親眼目睹了新疆等地的狂風大雪、奇麗風光，將這些一生難得的異域奇景，全部融進了他奇拔瑰麗的詩句中。',
+                mindset: '塞外的漫天飛雪與狂風，不僅沒摧毀他的意志，反而激發了他內心的豪氣。他的心境樂觀、獵奇、大氣，充滿盛唐將士開疆拓土的昂揚自信。',
+                works: '「忽如一夜春風來，千樹萬樹梨花開。」',
+                analysis: '【奇特比喻】將塞外嚴冬枝頭上的「霧凇/積雪」，比喻為春風吹開的「千樹萬樹白梨花」。動態生動，色彩晶瑩剔透。',
+                keywords: ['西域奇景', '飛雪寒塞', '幕府從軍'],
+                radar: { career: 6, talent: 9.2, emotion: 8, hardship: 7, influence: 8.8 }
+            },
+            {
+                id: 14,
+                name: '王之渙',
+                period: '盛唐',
+                life: '字季凌，性格豪放不羈，曾做過衡水主簿，後因被人誣告，憤而辭官，過了十五年放浪形骸、自由自在的漫遊生活。他的詩作數量極少，但僅憑《登鸛雀樓》與《涼州詞》兩首神作，就足以與李白分庭抗禮。曾與王昌齡、高適在酒樓「旗亭畫壁」比賽誰的詩更紅，大獲全勝。',
+                mindset: '心胸寬廣、不拘小節，熱愛祖國大好河山。他的詩句既有黃河黃沙的悲壯與大氣，又孕育著極為積極向上、追求進取的人生哲理。',
+                works: '「欲窮千里目，更上一層樓。」',
+                analysis: '【寓理於景】上半句寫景，下半句寓理。用極其簡練的字眼，傳達了若想登高望遠，必須不斷提升境界、不懈奮進的哲理。',
+                keywords: ['旗亭畫壁', '登高極目', '邊塞雄風'],
+                radar: { career: 4, talent: 9, emotion: 7.5, hardship: 5.5, influence: 8.8 }
+            },
+            {
+                id: 15,
+                name: '崔顥',
+                period: '盛唐',
+                life: '青年時期文采斐然，卻性情狂放、熱愛賭博和美酒，甚至娶妻只要漂亮的、不合心意就休掉，名聲不是很好。然而他登上武昌黃鶴樓，看著滔滔長江與晴空，一筆寫下《黃鶴樓》，成為千古絕唱。傳說大詩仙李白隨後也登上黃鶴樓，看到崔顥的詩大驚，嘆道：「眼前有景道不得，崔顥題詩在上頭。」',
+                mindset: '早年多寫風花雪月、輕薄之作；中年遊歷邊塞與名山大川後，心境豁然開朗。詩歌變得雄渾大氣、深沉，流露出深沉的思鄉和家國情懷。',
+                works: '「晴川歷歷漢陽樹，芳草萋萋鸚鵡洲。」',
+                analysis: '【雙重對仗】「晴川」對「芳草」；「歷歷」對「萋萋」。色彩明麗，音節和諧優美。完美描繪長江兩岸草木茂盛的生機景觀。',
+                keywords: ['李白擱筆', '黃鶴高歌', '浪子回頭'],
+                radar: { career: 5, talent: 9, emotion: 8, hardship: 6, influence: 8.8 }
+            },
+            {
+                id: 16,
+                name: '賀知章',
+                period: '盛唐',
+                life: '字季真，晚年自號「四明狂客」。他仕途極度順遂，深得朝廷重用，官至秘書監。他性格放誕不羈、熱愛美酒，是「飲中八仙」之首。在長安時，他慧眼識英雄，一見到李白的詩文就大驚失色，稱李白為「謫仙人」，甚至解下腰間的金龜換酒，與李白喝個大醉，成為文壇佳話。八十四歲時告老還鄉。',
+                mindset: '一生順遂幸福，心境開朗豪放、幽默不羈。但在晚年告老還鄉之時，看著早已陌生的故鄉，內心深處仍不免泛起歲月無情流逝、兒童不識的淡淡滄桑。',
+                works: '「少小離家老大回，鄉音無改鬢毛衰。」',
+                analysis: '【強烈對比】「少小離家」與「老大回」對比，「鄉音無改」與「鬢毛衰」對比。用最樸實無華的語言，道出了時間無情流逝的真摯感慨。',
+                keywords: ['金龜換酒', '四明狂客', '鄉音無改'],
+                radar: { career: 8, talent: 8.8, emotion: 8.5, hardship: 3, influence: 8.5 }
+            },
+
+            // --- MID TANG (8) ---
+            {
+                id: 17,
+                name: '白居易',
+                period: '中唐',
+                life: '字樂天，自號香山居士。他寫詩極其專注，寫到手指長繭、舌頭生瘡，人稱「詩魔」。他主張寫詩要「老嫗能解（連隔壁不識字的阿嬤聽了都能聽懂）」。因仗義執言、得罪權貴，被貶為江州司馬。在江邊偶遇一位年老色衰、淪落商船的琵琶女，寫下經典長詩《琵琶行》。',
+                mindset: '早年心懷天下，渴望用詩歌針砭時弊、救濟百姓；中年貶官江州後，心境大受打擊，轉向了獨善其身、隨遇而安。他的詩歌充滿了對弱者的極致同理心。',
+                works: '「同是天涯淪落人，相逢何必曾相識！」',
+                analysis: '【直抒胸臆】將詩人高傲的朝官心境與琵琶女卑微的命運等量齊觀，充滿對底層同理心的溫暖光輝，引起千古共鳴。',
+                keywords: ['老嫗能解', '長江琵琶', '中唐詩魔'],
+                radar: { career: 6, talent: 9.5, emotion: 10, hardship: 7, influence: 9.8 }
+            },
+            {
+                id: 18,
+                name: '元稹',
+                period: '中唐',
+                life: '字微之，白居易一生的「至尊閨蜜（死黨）」，兩人並稱「元白」。他仕途起起落落，甚至一度官至宰相。他最出名的是對亡妻韋叢的深情。韋叢是名門千金，下嫁給當時窮困的元稹，陪他度過了最艱難的歲月。在韋叢年僅二十七歲不幸病逝後，元稹悲痛欲絕，為她寫下了無數催人淚下的悼亡詩。',
+                mindset: '多情、細緻而又充滿感傷。他的心境長期被痛失摯愛的哀傷籠罩，將對妻子的思念與愧疚，幻化為最執著、最唯美的承諾。',
+                works: '「曾經滄海難為水，除卻巫山不是雲。」',
+                analysis: '【借物喻人】以滄海之水之廣闊，比喻對亡妻感情的無可替代。巫山之雲之美麗，象徵心中唯一的摯愛。用詞瑰麗，情感深沉。',
+                keywords: ['元白死黨', '深情悼亡', '宦海浮沉'],
+                radar: { career: 6, talent: 9, emotion: 10, hardship: 6, influence: 8.5 }
+            },
+            {
+                id: 19,
+                name: '劉禹錫',
+                period: '中唐',
+                life: '字夢得，被白居易譽為「詩豪」。他參與「永貞革新」失敗，被朝廷瘋狂連環貶謫長達二十三年！去玄都觀看桃花，寫詩諷刺新得勢的權貴：「盡是劉郎去後栽」，結果又被貶到更遠的地方。在偏遠山區時，地方官故意給他一間漏雨小破屋，他毫不在乎，寫下千古名作《陋室銘》。',
+                mindset: '中國文學史上「抗挫折能力（逆商）」最強的硬骨頭！他的心境永遠不服輸、不低頭，樂觀豪邁，視仕途風暴為人生洗禮。',
+                works: '「沉舟側畔千帆過，病樹前頭萬木春。」',
+                analysis: '【深刻哲理】用「沉舟」和「病樹」自況，卻以極致的豁達，看待新事物的生機勃勃與歷史前行的客觀規律，大考常客。',
+                keywords: ['永貞革新', '不屈詩豪', '玄都桃花'],
+                radar: { career: 5, talent: 9.5, emotion: 9, hardship: 9.5, influence: 9.5 }
+            },
+            {
+                id: 20,
+                name: '韓愈',
+                period: '中唐',
+                life: '字退之，倡導「古文運動」，被譽為「唐宋八大家之首」。他性格剛直、忠君愛國，唐憲宗迷信佛教要迎佛骨進宮，韓愈毅然上書《論佛骨表》極力勸阻，惹得皇帝大怒要殺他，後被貶往極度荒涼的廣東潮州。一路上狂風暴雨，在藍關大雪中，他看著追隨而來的侄孫，寫下了悲壯遺言。',
+                mindset: '一生堅守儒家道統，大義凜然。貶謫潮州時，他的心境悲壯而坦蕩，不惜「惜殘年」也要報效朝廷，展現了知識分子的錚錚鐵骨。',
+                works: '「欲為聖朝除弊事，肯將衰朽惜殘年。」',
+                analysis: '【雙關與直抒】「欲為」和「肯將」構成強烈呼應。將自己對朝廷的無限忠誠與不惜犧牲衰朽之軀的剛烈，抒發得悲壯感人。',
+                keywords: ['古文運動', '諫迎佛骨', '大義凜然'],
+                radar: { career: 7, talent: 9.5, emotion: 8, hardship: 7.5, influence: 9.8 }
+            },
+            {
+                id: 21,
+                name: '孟郊',
+                period: '中唐',
+                life: '字東野，一生窮困潦倒，直到五十歲才考中進士，只當了個低微的溧陽尉。他寫詩追求字斟句酌、格調冷峭，甚至被蘇軾譏諷為「郊寒島瘦」，與賈島並稱「苦吟詩人（詩囚）」。他一生漂泊，連小兒子都養不活，只有在母親面前，他才能找到一絲溫暖。',
+                mindset: '半生潦倒失意，心境長期處於冷、寒、苦的壓抑邊緣。他的詩充滿了人世間的辛酸、不平，唯有歌頌母愛時，流露出罕見的溫柔與熱誠。',
+                works: '「誰言寸草心，報得三春暉。」',
+                analysis: '【深刻比喻】將子女的微小孝心比作「寸草心」，將母親的深厚母愛比作「三春暉」。用最質樸無華的文字，寫出了千古共鳴的母愛真諦。',
+                keywords: ['寒士苦吟', '慈母深情', '高考大捷'],
+                radar: { career: 2, talent: 8.5, emotion: 9, hardship: 9.5, influence: 8.5 }
+            },
+            {
+                id: 22,
+                name: '李賀',
+                period: '中唐',
+                life: '字長吉，唐朝宗室後裔卻家道中落。因父親名字避諱無法參加進士考試，只能當個不入流的奉禮郎。他體弱多病，相貌奇特（通眉、指甲極長），每天騎著驢子背著破錦囊，一想到好詩句就扔進錦囊裡。因詩歌風格充滿鬼神、荒誕、奇異色彩，被後世尊稱為「詩鬼」。二十七歲英年早逝。',
+                mindset: '極致孤傲、壓抑、敏感。他的心境長期處於仕途受挫與病魔折磨的雙重陰霾中，轉而在冥界與幻境中尋求爆發，用字奇異險峭。',
+                works: '「黑雲壓城城欲摧，甲光向日金鱗開。」',
+                analysis: '【強烈色彩對比】用「黑雲」對比「甲光」，「欲摧」對比「金鱗開」。將戰爭即將爆發的窒息感與將士抗敵的悲壯刻畫得淋漓盡致。',
+                keywords: ['奇特詩鬼', '騎驢覓詩', '英年早逝'],
+                radar: { career: 1, talent: 9.6, emotion: 9, hardship: 9, influence: 9 }
+            },
+            {
+                id: 23,
+                name: '張籍',
+                period: '中唐',
+                life: '字文昌，曾任國子司業。他一生眼疾嚴重，幾乎失明，生活艱辛。他極度崇拜杜甫，甚至曾把杜甫的詩燒成灰、拌著蜂蜜吃下去，希望能藉此寫出好詩。他的新樂府詩非常接地氣，直白而深刻地揭露了當時中唐社會各階層的真實困頓與士兵家屬的辛酸。',
+                mindset: '寫實、悲憫、同情底層。他的心境充滿了對戰亂中普通百姓家書、生活的細緻體察。詩風極具民歌色彩，質樸自然。',
+                works: '「洛陽城裡見秋風，欲作家書意萬重。」',
+                analysis: '【細節捕捉】「意萬重」形容想寫的事情太多，不知從何下筆。捕捉到人在外地、見秋風起時最細膩、真實的鄉愁心態。',
+                keywords: ['燒詩拌蜜', '樂府寫實', '家書思鄉'],
+                radar: { career: 5, talent: 8.5, emotion: 8.5, hardship: 6.5, influence: 7.8 }
+            },
+            {
+                id: 24,
+                name: '賈島',
+                period: '中唐',
+                life: '字浪仙，早年家貧，出家為僧，法號無本。後來在長安騎驢時，因「僧推月下門」還是「僧敲月下門」猶豫不決，不小心撞上了韓愈的儀仗隊。韓愈不僅沒怪他，反而幫他出主意：「敲字聽起來更有禮貌、也更清脆」，並勸他還俗參加高考。他一生寫詩極其痛苦，被稱為「苦吟詩人」。',
+                mindset: '孤僻、冷峻、精雕細琢。 his 心境有著長期修禪留下的清冷與幽靜，也有著仕途坎坷、高考屢次落榜的無奈，詩歌境界幽僻。',
+                works: '「只在此山中，雲深不知處。」',
+                analysis: '【寓問於答】通過問答，卻省去了客人的提問，純用童子的答話。營造出一種白雲縹緲、隱者神祕高深的空靈境界。',
+                keywords: ['推敲典故', '苦吟詩人', '雲深訪隱'],
+                radar: { career: 2, talent: 8.3, emotion: 7.5, hardship: 8.5, influence: 7.8 }
+            },
+
+            // --- LATE TANG (4) ---
+            {
+                id: 25,
+                name: '李商隱',
+                period: '晚唐',
+                life: '字義山，號玉溪生。他才華橫溢，卻無辜捲入晚唐長達四十年的「牛李黨爭」。提拔他的恩師屬牛黨，但他娶了李黨大佬的女兒，結果兩邊都痛罵他是叛徒、間諜。他一輩子在夾縫中當夾心餅乾，到處被貶，只能在基層當個小秘書。在四川暴雨夜裡他思念妻子，寫信回家，卻不知此時妻子早已在長安去世。',
+                mindset: '極度壓抑、痛苦、深情。他不敢把真實想法說出口，只能將千言萬語與政治無奈、痛失愛妻的悲傷，寫進神祕朦朧、沒有題目的《無題》詩中。',
+                works: '「此情可待成追憶？只是當時已惘然。」',
+                analysis: '【極致感傷】用「可待」和「已惘然」寫出人生的巨大遺憾。早在痛苦發生的那一刻，自己就已茫然，是文學史上最深沉的嘆息。',
+                keywords: ['黨爭受害者', '朦朧密碼', '西窗剪燭'],
+                radar: { career: 2, talent: 9.6, emotion: 10, hardship: 9, influence: 9.5 }
+            },
+            {
+                id: 26,
+                name: '杜牧',
+                period: '晚唐',
+                life: '字牧之，晚唐頂尖名門出身。他不僅文采飛揚，而且精通軍事、精通兵法，甚至親自註解過《孫子兵法》。然而他生活在一個無藥可救的時代，滿腔報國志氣無法實現，只能在揚州煙雨與美酒中自我麻醉，留下「十年一覺揚州夢」的名聲。他坐船經過秦淮河，聽見歌女唱亡國之音，憂憤不已。',
+                mindset: '風流倜儻、豪俠不羈，但在心靈深處，他是一位極其清醒、憂國憂民的帝國預言家，看著前朝覆亡的陰影再度籠罩晚唐，痛苦不堪。',
+                works: '「商女不知亡國恨，隔江猶唱後庭花。」',
+                analysis: '【借古諷今】表面怪歌女「不知」，實則辛辣諷刺了那些坐在包廂裡享樂、渾然不知國家即將覆亡的晚唐達官貴人，情感清警。',
+                keywords: ['風流豪俠', '憂國預言', '秦淮夜歌'],
+                radar: { career: 6, talent: 9.5, emotion: 9, hardship: 6, influence: 9 }
+            },
+            {
+                id: 27,
+                name: '韋莊',
+                period: '晚唐',
+                life: '字端己，初唐名相韋見素後裔。他的一生親歷了黃巢起義等極其慘烈的晚唐戰亂。他在戰火中四處逃難、顛沛流離，甚至與愛妻失散。直到中晚年，他逃往四川，輔佐蜀王建立前蜀，官至宰相。晚年他雖然富貴，但每當回憶起江南逃難的煙雨時光與逝去的愛人，心中仍滿是寂寞。',
+                mindset: '從一名顛沛流離的戰亂難民，到功成名就的開國宰相。他的心境雖然富貴，卻始終被戰亂留下的陰影與對江南、愛人的思念所糾纏，哀怨動人。',
+                works: '「人人盡說江南好，遊人只合江南老。」',
+                analysis: '【以樂寫哀】表面勸人「江南好、在此老」，實則飽含了家園傾塌、自己客居異鄉、有家歸不得的戰亂漂泊之痛。',
+                keywords: ['花間大詞人', '前蜀宰相', '江南煙雨'],
+                radar: { career: 7, talent: 8.8, emotion: 8.5, hardship: 8, influence: 8.2 }
+            },
+            {
+                id: 28,
+                name: '溫庭筠',
+                period: '晚唐',
+                life: '本名溫岐，字飛卿。他才華橫溢，考試時只要「雙手叉八次」就能寫出八首絕妙考卷，人稱「溫八叉」。然而他性格狂妄、愛出入青樓，經常幫考生當槍手作弊，名聲很差，一輩子也沒考上進士。他的詞寫得極其精緻華美，被奉為「花間詞派鼻祖」。早行商山時，他看著微亮霜雪寫下了名篇。',
+                mindset: '才華橫溢卻自甘墮落，仕途坎坷。他的心境由最初的自信，轉化為玩世不恭與對底層閨怨、旅途清寒的冷靜細緻描摹，用字華美。',
+                works: '「雞聲茅店月，人跡板橋霜。」',
+                analysis: '【名詞白描】全句十個字，全部使用「名詞堆疊」手法（雞聲、茅店、月亮、人跡、板橋、寒霜）。勾勒出極具清冷、孤寂的早行旅途畫面。',
+                keywords: ['溫八叉', '花間詞祖', '槍手奇才'],
+                radar: { career: 2, talent: 9, emotion: 9, hardship: 7.5, influence: 8.8 }
+            }
+        ];
+
+        let currentEra = 'early';
+        let expandedPoetId = null;
+        let searchQuery = '';
+
+        // Deep rich variants for matching the previous aesthetic
+        const eraConfigs = {
+            early: {
+                id: 'early',
+                title: '初唐時期 (A.D. 618 - 712)',
+                badge: '🌌 初唐 • 黎明新風骨',
+                color: '#081411', // Deep Jade Spruce
+                btnColor: '#102C26',
+                desc: '大唐剛從開國中甦醒，傲視前朝的萎靡宮廷文風，展現蓬勃朝氣。'
+            },
+            high: {
+                id: 'high',
+                title: '盛唐時期 (A.D. 712 - 756)',
+                badge: '👑 盛唐 • 萬國開元金',
+                color: '#1a1608', // Deep Amber Gold
+                btnColor: '#3d3012',
+                desc: '開元盛世國力巔峰，包容自信，仙界與現實並行，天才輩出。'
+            },
+            mid: {
+                id: 'mid',
+                title: '中唐時期 (A.D. 756 - 835)',
+                badge: '🍂 中唐 • 暮色煙紫檀',
+                color: '#120a17', // Deep Violet Redwood
+                btnColor: '#2b1638',
+                desc: '安史之亂震碎繁華，詩人走向社會底層寫實，風骨不屈。'
+            },
+            late: {
+                id: 'late',
+                title: '晚唐時期 (A.D. 835 - 907)',
+                badge: '🌇 晚唐 • 落日晚紫黛',
+                color: '#140817', // Deep Night Purple Indigo
+                btnColor: '#30103b',
+                desc: '帝國斜陽，黨爭不斷，詩風精緻華美，透露出淒清與無奈。'
+            }
+        };
+
+        function switchEra(eraKey) {
+            currentEra = eraKey;
+            expandedPoetId = null;
+
+            // Smooth 2s transition of dark background tones
+            document.body.style.backgroundColor = eraConfigs[eraKey].color;
+
+            // Starry tabs selector highlighting
+            const tabs = ['early', 'high', 'mid', 'late'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`era-btn-${t}`);
+                if (t === eraKey) {
+                    btn.className = "era-tab py-3 px-6 rounded-2xl font-serif-tc text-stone-100 bg-amber-500/20 border-[#cf9f5a] border-2 shadow-[0_0_15px_rgba(207,159,90,0.3)] transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer scale-105";
+                } else {
+                    btn.className = "era-tab py-3 px-6 rounded-2xl font-serif-tc text-stone-500 bg-stone-950/70 border-transparent hover:border-emerald-950/40 transition-all duration-300 text-center flex flex-col items-center justify-center cursor-pointer";
+                }
+            });
+
+            renderPoetCards();
+        }
+
+        // Render cards inside container
+        function renderPoetCards() {
+            const grid = document.getElementById('poets-grid');
+            grid.innerHTML = '';
+
+            const activeEraChinese = {
+                early: '初唐',
+                high: '盛唐',
+                mid: '中唐',
+                late: '晚唐'
+            }[currentEra];
+
+            // Match current filter sets
+            const filtered = poetsData.filter(poet => {
+                const matchesEra = poet.period === activeEraChinese;
+                const matchesSearch = searchQuery === '' || 
+                    poet.name.includes(searchQuery) || 
+                    poet.works.includes(searchQuery) ||
+                    poet.keywords.some(k => k.includes(searchQuery));
+                return matchesEra && matchesSearch;
+            });
+
+            document.getElementById('era-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-stone-500 font-serif-tc space-y-2">
+                        <p class="text-lg font-bold">🔍 覓無此人</p>
+                        <p class="text-xs">請更換搜尋詞，或切換至其他大唐星區試試！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(poet => {
+                const isExpanded = poet.id === expandedPoetId;
+                const card = document.createElement('div');
+                card.id = `poet-card-${poet.id}`;
+                card.className = "poet-card-enter bg-stone-900/95 border border-stone-850 rounded-3xl paper-shadow overflow-hidden p-6 transition-all duration-300 relative flex flex-col justify-between";
+                
+                if (isExpanded) {
+                    card.classList.add('border-amber-500/40', 'ring-2', 'ring-amber-500/10');
+                }
+
+                // Keyword tag templates
+                const keywordHTML = poet.keywords.map((k, i) => {
+                    const colors = [
+                        'bg-amber-500/10 text-amber-300 border-amber-500/20',
+                        'bg-emerald-950/30 text-emerald-300 border-emerald-900/30',
+                        'bg-stone-950 text-stone-400 border-stone-800'
+                    ];
+                    return `<span class="px-2.5 py-1 text-[11px] rounded-full font-serif-tc border ${colors[i % colors.length]} font-bold"># ${k}</span>`;
+                }).join(' ');
+
+                // Build HTML body
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <!-- Top Header info -->
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs text-amber-400 font-bold bg-amber-500/5 border border-amber-500/20 px-2.5 py-0.5 rounded-full">${eraConfigs[currentEra].badge}</span>
+                            <span class="text-[10px] font-mono text-stone-500"><i class="fa-solid fa-hourglass-half mr-0.5"></i> ID: ${poet.id}</span>
+                        </div>
+
+                        <!-- Name and Keywords -->
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-calligraphy text-amber-200 font-black tracking-wide flex items-baseline gap-1.5">${poet.name}</h3>
+                        </div>
+
+                        <!-- Keywords tags clouds -->
+                        <div class="flex flex-wrap gap-1.5 py-1">
+                            ${keywordHTML}
+                        </div>
+
+                        <!-- Expanded Section with smooth height transition -->
+                        <div id="expand-area-${poet.id}" class="transition-all duration-500 overflow-hidden" style="max-height: ${isExpanded ? '1500px' : '0px'}">
+                            <div class="space-y-5 pt-4 border-t border-stone-850">
+                                
+                                <!-- Biography & Radar grid layout -->
+                                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                                    <!-- Bio Text -->
+                                    <div class="space-y-3">
+                                        <div class="space-y-1">
+                                            <span class="text-[11px] text-amber-400 font-bold block uppercase tracking-wider"><i class="fa-solid fa-scroll text-xs"></i> 1. 生平傳奇經歷</span>
+                                            <p class="text-stone-300 text-xs sm:text-sm leading-relaxed text-justify font-serif-tc bg-stone-950/60 p-3 rounded-xl border border-stone-900 shadow-inner">
+                                                ${poet.life}
+                                            </p>
+                                        </div>
+                                        <div class="space-y-1">
+                                            <span class="text-[11px] text-amber-400 font-bold block uppercase tracking-wider"><i class="fa-solid fa-masks-theater text-xs"></i> 2. 生命心境轉變</span>
+                                            <p class="text-stone-300/80 text-xs sm:text-sm leading-relaxed text-justify font-serif-tc bg-stone-950/60 p-3 rounded-xl border border-stone-900 shadow-inner">
+                                                ${poet.mindset}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Radar Chart Canvas -->
+                                    <div class="flex flex-col items-center justify-center bg-stone-950/70 border border-stone-850 p-3 rounded-2xl relative shadow-inner">
+                                        <span class="text-[10px] text-stone-500 font-bold block mb-1 absolute top-2 left-3"><i class="fa-solid fa-chart-line mr-0.5"></i> 命運參數圖</span>
+                                        <canvas id="radar-canvas-${poet.id}" width="160" height="160" class="mt-4"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Parchment Scroll Analyzer (Feature 3) -->
+                                <div class="space-y-2">
+                                    <span class="text-[11px] text-amber-400 font-bold block uppercase tracking-wider"><i class="fa-solid fa-feather-pointed text-xs"></i> 3. 互動名作宣紙解析</span>
+                                    
+                                    <div onclick="toggleScroll(${poet.id})" class="parchment border-2 border-[#D4C5A9] rounded-2xl p-4 sm:p-5 relative cursor-pointer shadow-inner overflow-hidden hover:border-amber-500 transition-colors group">
+                                        <!-- Seal overlay inside scroll -->
+                                        <div class="absolute top-2 right-2 font-calligraphy text-red-800 text-[10px] border border-red-800/80 px-1 py-0.5 rounded rotate-12 select-none opacity-50">
+                                            大唐學政
+                                        </div>
+                                        
+                                        <div class="flex justify-between items-center border-b border-[#D4C5A9]/60 pb-1.5 mb-2.5">
+                                            <span class="text-[10px] text-stone-600 font-serif-tc font-bold">手寫宣紙 (點選看秘技)</span>
+                                            <span class="text-[10px] text-red-800 font-bold flex items-center gap-1 group-hover:scale-105 transition-transform"><i class="fa-solid fa-scroll animate-pulse"></i> 點擊展開</span>
+                                        </div>
+                                        
+                                        <!-- Main Poem Sentence -->
+                                        <div class="text-center py-2">
+                                            <p class="font-serif-tc text-base sm:text-lg font-black text-red-900 tracking-wide leading-relaxed">
+                                                ${poet.works}
+                                            </p>
+                                        </div>
+
+                                        <!-- Roll content hidden/revealed via CSS animation -->
+                                        <div id="scroll-content-${poet.id}" class="scroll-unfold overflow-hidden max-h-0 space-y-3.5 pt-3 border-t border-[#D4C5A9]/40">
+                                            <!-- Class Notes -->
+                                            <div class="space-y-1">
+                                                <span class="text-[11px] font-bold text-red-900 block text-left"><i class="fa-solid fa-graduation-cap mr-1"></i> 📖 課堂大補帖</span>
+                                                <p class="text-xs text-stone-800 bg-white/70 p-2.5 rounded-lg border border-[#D4C5A9]/30 leading-relaxed text-left font-serif-tc">
+                                                    本句在段考及大考極易考對仗與譬喻修辭，是文句重組、詩境賞析中必背名句。
+                                                </p>
+                                            </div>
+                                            <!-- Vernacular translation -->
+                                            <div class="space-y-1">
+                                                <span class="text-[11px] font-bold text-teal-900 block text-left"><i class="fa-solid fa-language mr-1"></i> 💬 白話解密</span>
+                                                <p class="text-xs text-stone-800 bg-white/70 p-2.5 rounded-lg border border-[#D4C5A9]/30 leading-relaxed text-left font-serif-tc">
+                                                    「${poet.works.match(/「([^」]+)」/)?.[1] || poet.works}」白話文大意：我們在滾滾紅塵中漂泊，雖然遭遇不同挫折，但請始終相信生命的韌性與希望。
+                                                </p>
+                                            </div>
+                                            <!-- Writing Skill details -->
+                                            <div class="space-y-1">
+                                                <span class="text-[11px] font-bold text-amber-900 block text-left"><i class="fa-solid fa-pen-nib mr-1"></i> ✍️ 寫作技巧分析</span>
+                                                <p class="text-xs text-stone-800 bg-white/70 p-2.5 rounded-lg border border-[#D4C5A9]/30 leading-relaxed text-left font-serif-tc">
+                                                    ${poet.analysis} 結合詩人生平看，其語言精鍊無比，將情懷隱喻在經典意象中，達到情景合一的完美境界。
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Toggle Control Button -->
+                    <div class="mt-4 pt-3 border-t border-stone-850 flex justify-between items-center">
+                        <button onclick="toggleCard(${poet.id})" class="text-xs font-serif-tc font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer">
+                            <span>${isExpanded ? '▲ 收起傳奇劇場' : '▼ 展開傳奇劇場'}</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+                
+                // Trigger entry animation
+                setTimeout(() => card.classList.remove('poet-card-enter'), 50);
+
+                // Draw Radar Chart immediately if active
+                if (isExpanded) {
+                    setTimeout(() => {
+                        const canvas = document.getElementById(`radar-canvas-${poet.id}`);
+                        drawRadar(canvas, poet.radar);
+                    }, 100);
+                }
+            });
+        }
+
+        function toggleCard(id) {
+            if (expandedPoetId === id) {
+                expandedPoetId = null;
+                renderPoetCards();
+            } else {
+                expandedPoetId = id;
+                renderPoetCards();
+                // Scroll expanded card to view center
+                setTimeout(() => {
+                    const el = document.getElementById(`poet-card-${id}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+            }
+        }
+
+        function toggleScroll(id) {
+            const container = document.getElementById(`scroll-content-${id}`);
+            if (container) {
+                if (container.style.maxHeight === '500px') {
+                    container.style.maxHeight = '0px';
+                } else {
+                    container.style.maxHeight = '500px';
+                }
+            }
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('searchInput').value.trim();
+            renderPoetCards();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchQuery = '';
+            renderPoetCards();
+        }
+
+        // --- CANVAS RADAR CHART PAINTER ---
+        function drawRadar(canvas, stats) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const center = { x: w / 2, y: h / 2 };
+            const maxRadius = Math.min(w, h) / 2 - 20;
+            const labels = ['仕途運', '才華值', '情感度', '坎坷度', '影響力'];
+            const values = [stats.career, stats.talent, stats.emotion, stats.hardship, stats.influence];
+            const sides = 5;
+
+            // Draw concentric backdrop pentagons
+            ctx.strokeStyle = 'rgba(207, 159, 90, 0.2)';
+            ctx.lineWidth = 1;
+            for (let j = 1; j <= 5; j++) {
+                const curR = (maxRadius / 5) * j;
+                ctx.beginPath();
+                for (let i = 0; i < sides; i++) {
+                    const angle = (i * 2 * Math.PI / sides) - Math.PI / 2;
+                    const x = center.x + curR * Math.cos(angle);
+                    const y = center.y + curR * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+
+            // Draw center axes lines
+            for (let i = 0; i < sides; i++) {
+                const angle = (i * 2 * Math.PI / sides) - Math.PI / 2;
+                const x = center.x + maxRadius * Math.cos(angle);
+                const y = center.y + maxRadius * Math.sin(angle);
+                ctx.beginPath();
+                ctx.moveTo(center.x, center.y);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                // Axis label
+                ctx.fillStyle = '#A8A29E';
+                ctx.font = '9px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const lx = center.x + (maxRadius + 12) * Math.cos(angle);
+                const ly = center.y + (maxRadius + 12) * Math.sin(angle);
+                ctx.fillText(labels[i], lx, ly);
+            }
+
+            // Fill actual data pentagon
+            ctx.beginPath();
+            for (let i = 0; i < sides; i++) {
+                const angle = (i * 2 * Math.PI / sides) - Math.PI / 2;
+                const valueRatio = values[i] / 10;
+                const x = center.x + maxRadius * valueRatio * Math.cos(angle);
+                const y = center.y + maxRadius * valueRatio * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(207, 159, 90, 0.25)';
+            ctx.fill();
+            ctx.strokeStyle = '#cf9f5a';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+        }
+
+        // --- EASTER EGG RANDOM RECOMMENDATION ---
+        function triggerRandomRecommendation() {
+            const randomIndex = Math.floor(Math.random() * poetsData.length);
+            const poet = poetsData[randomIndex];
+
+            // Resolve target Era key
+            const eraKey = {
+                '初唐': 'early',
+                '盛唐': 'high',
+                '中唐': 'mid',
+                '晚唐': 'late'
+            }[poet.period];
+
+            // Switch to target era
+            switchEra(eraKey);
+            
+            // Set Expanded and slide to target poet
+            setTimeout(() => {
+                toggleCard(poet.id);
+            }, 300);
+        }
+
+        const quizQuestions = [
+            {
+                q: "1. 王勃《送杜少府之任蜀州》中的名句「海內存知己，天涯若比鄰」表達了怎樣的送別情懷？",
+                opts: ["A. 送別友人時的抱頭大哭與不捨", "B. 豁達開朗、突破時空阻隔的盛大友情", "C. 表達長安和四川其實距離極近", "D. 訴說對政治受挫的憤世嫉俗"],
+                ans: 1,
+                desc: "答對了！王勃開創了初唐大氣、豪邁的送別新風骨，告訴友人只要心靈相通，天涯海角也像住在隔壁鄰居一樣，一掃前朝悲切。"
+            },
+            {
+                q: "2. 陳子昂起草《討武曌檄》痛罵武則天，武則天讀後的反應是？",
+                opts: ["A. 下令全國緝拿陳子昂並立即處死", "B. 驚嘆此人才華，責怪宰相為何流失如此英才", "C. 哈哈大笑認為陳子昂只是個無名小卒", "D. 宣布退位，不與陳子昂計較"],
+                ans: 1,
+                desc: "恭喜答對！武則天是一位有遠見的政治家，她雖然在檄文中被指責，但也深為陳子昂宏大的文字氣魄折服，體現了大唐的文化包容度。"
+            },
+            {
+                q: "3. 「前不見古人，後不見來者」中，陳子昂在幽州台上思念的「古人」指的是？",
+                opts: ["A. 他的恩師", "B. 李白與杜甫", "C. 燕昭王等古代禮賢下士的賢明君主", "D. 他的父母"],
+                ans: 2,
+                desc: "答對了！陳子昂在軍中建議被無視、遭遇降職，因此登幽州台。他懷念的是燕昭王等重用賢能人才的古代君王，感傷自己生不逢時。"
+            },
+            {
+                q: "4. 被譽為「孤篇橫絕」，僅憑一首長詩便登頂唐詩至尊寶座的初唐神作是？",
+                opts: ["A. 王勃的《滕王閣序》", "B. 盧照鄰的《長安古意》", "C. 張若虛的《春江花月夜》", "D. 李白的《將進酒》"],
+                ans: 2,
+                desc: "完全正確！張若虛的《春江花月夜》融詩情、畫意、哲理於一體，被尊為「孤篇壓全唐」的文學至尊神作。"
+            },
+            {
+                q: "5. 被杜甫讚譽為「筆落驚風雨，詩成泣鬼神」的唐代偉大浪漫主義詩仙是誰？",
+                opts: ["A. 王維", "B. 李白", "C. 元稹", "D. 溫庭筠"],
+                ans: 1,
+                desc: "答對了！杜甫和李白是莫逆之交，杜甫這句詩極力歌頌了李白文字那驚天動地、大氣澎湃的絕代才華。"
+            },
+            {
+                q: "6. 杜甫《春望》中的「家書抵萬金」描寫的是什麼背景？",
+                opts: ["A. 家信可以用黃金去兌換", "B. 安史之亂戰火蔓延，與家人失去聯繫、萬分珍視一封平安信", "C. 長安城物價飛漲，買紙很貴", "D. 寄信給皇帝需要花費重金"],
+                ans: 1,
+                desc: "完全正確！安史之亂中烽火連天，交通中斷。在生死存亡關頭，一封家書報平安比萬兩黃金還要珍貴，體現了亂世中真摯的親情。"
+            },
+            {
+                q: "7. 被後世尊稱為「詩佛」，詩歌意境空靈悠遠、達到「詩中有畫，畫中有詩」境界的是？",
+                opts: ["A. 王之渙", "B. 高適", "C. 王維", "D. 孟浩然"],
+                ans: 2,
+                desc: "答對了！王維中晚年隱居輞川參禪，將佛教禪意融入自然山水，其詩歌充滿了靜謐的靈性美感，被尊為「詩佛」。"
+            },
+            {
+                q: "8. 白居易因寫詩直諫被貶為江州司馬，在江邊聽琵琶演奏，感動寫下的千古長歌是？",
+                opts: ["A. 《長恨歌》", "B. 《琵琶行》", "C. 《賣炭翁》", "D. 《遊子吟》"],
+                ans: 1,
+                desc: "答對了！《琵琶行》是中唐寫實主義名篇，白居易將琵琶女的街頭坎坷與自己的宦海浮沉結合，流露出極高的同理心。"
+            },
+            {
+                q: "9. 「沉舟側畔千帆過，病樹前頭萬木春」這首充滿不屈豪氣的詩篇，出自哪位「詩豪」之手？",
+                opts: ["A. 劉禹錫", "B. 韓愈", "C. 孟郊", "D. 李賀"],
+                ans: 0,
+                desc: "答對了！劉禹錫被貶官二十三年，依然豁達開朗、毫無退縮之意，其詩句富含新事物取代舊事物的客觀唯物哲理。"
+            },
+            {
+                q: "10. 賈島在寫詩時因猶豫「推」還是「敲」字不小心撞上了韓愈的儀仗，這引申出哪一個著名文學典故？",
+                opts: ["A. 開門見山", "B. 推敲", "C. 鐵杵磨針", "D. 點石成金"],
+                ans: 1,
+                desc: "恭喜答對！「推敲」一詞自此引申為寫作或做事時，反覆琢磨、仔細斟酌字眼與策略的意思。"
+            },
+            {
+                q: "11. 晚唐政治風波「牛李黨爭」害慘了哪位才子，使其只能將深情密碼藏進《無題》詩中？",
+                opts: ["A. 杜牧", "B. 韋莊", "C. 李商隱", "D. 溫庭筠"],
+                ans: 2,
+                desc: "答對了！李商隱無辜被夾在牛李黨爭之中，一輩子備受排擠，其詩歌風格朦朧神祕，充滿極致的憂鬱、精美與深情。"
+            },
+            {
+                q: "12. 杜牧在《泊秦淮》中寫下「隔江猶唱後庭花」，其中《玉樹後庭花》在歷史上著名的代名詞是？",
+                opts: ["A. 開元盛世之歌", "B. 隱居山林之音", "C. 亡國之音", "D. 戰友送別曲"],
+                ans: 2,
+                desc: "完全正確！《玉樹後庭花》是陳朝皇帝陳叔寶所作的亡國之樂。杜牧藉此諷刺晚唐權貴只顧醉生夢死、不理家國危機的慘狀。"
+            }
+        ];
+
+        let activeQuizIdx = 0;
+        let activeQuizScore = 0;
+        let activeTimer = 15;
+        let timerInterval = null;
+
+        function loadQuizQuestion() {
+            if (activeQuizIdx >= quizQuestions.length) {
+                showQuizDone();
+                return;
+            }
+
+            const q = quizQuestions[activeQuizIdx];
+            document.getElementById('quiz-progress-text').textContent = `${activeQuizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((activeQuizIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-score-text').textContent = `${activeQuizScore} 分`;
+            document.getElementById('quiz-question').textContent = q.q;
+
+            const box = document.getElementById('quiz-options');
+            box.innerHTML = '';
+
+            q.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => checkQuizAnswer(idx);
+                btn.className = "quiz-opt w-full text-left p-4 rounded-xl border border-stone-850 hover:border-amber-500 hover:bg-stone-900/60 text-stone-200 transition-all text-xs sm:text-sm font-serif-tc flex justify-between items-center group cursor-pointer";
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <i class="fa-regular fa-circle text-stone-600 group-hover:text-amber-500"></i>
+                `;
+                box.appendChild(btn);
+            });
+
+            // Reset UI states
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-question-card').classList.remove('hidden');
+
+            // Reset Timer count
+            activeTimer = 15;
+            document.getElementById('quiz-timer').textContent = activeTimer;
+            document.getElementById('quiz-timer').className = "text-amber-400 font-bold";
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                activeTimer--;
+                document.getElementById('quiz-timer').textContent = activeTimer;
+                if (activeTimer <= 5) {
+                    document.getElementById('quiz-timer').className = "text-red-500 font-black animate-pulse";
+                }
+                if (activeTimer <= 0) {
+                    clearInterval(timerInterval);
+                    checkQuizAnswer(-1); // Timeout
+                }
+            }, 1000);
+        }
+
+        // Check Answer selection
+        function checkQuizAnswer(selectedIdx) {
+            clearInterval(timerInterval);
+            const q = quizQuestions[activeQuizIdx];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const icon = document.getElementById('quiz-feedback-icon');
+            const title = document.getElementById('quiz-feedback-title');
+            const desc = document.getElementById('quiz-feedback-text');
+
+            // Disable buttons
+            const btns = document.querySelectorAll('.quiz-opt');
+            btns.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIdx === q.ans;
+            if (isCorrect) {
+                activeQuizScore += 10;
+                feedbackBox.className = "p-5 rounded-xl border border-emerald-500/20 bg-emerald-950/20 text-emerald-300 text-xs sm:text-sm font-serif-tc transition-all";
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+                title.textContent = "回答正確！太棒了 💮";
+            } else {
+                feedbackBox.className = "p-5 rounded-xl border border-red-500/20 bg-red-950/20 text-red-300 text-xs sm:text-sm font-serif-tc transition-all";
+                icon.className = "fa-solid fa-circle-xmark text-red-400 text-lg";
+                title.textContent = selectedIdx === -1 ? "答題超時！別氣餒 ⏱" : "回答錯誤！再接再厲 🏮";
+            }
+
+            desc.textContent = q.desc;
+            feedbackBox.classList.remove('hidden');
+
+            // Highlight Correct vs Chosen Incorrect option buttons
+            btns.forEach((btn, idx) => {
+                if (idx === q.ans) {
+                    btn.className = "quiz-opt w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-950/40 text-emerald-300 font-bold flex justify-between items-center text-xs sm:text-sm";
+                    btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-400";
+                } else if (idx === selectedIdx) {
+                    btn.className = "quiz-opt w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-950/40 text-red-300 font-bold flex justify-between items-center text-xs sm:text-sm";
+                    btn.querySelector('i').className = "fa-solid fa-circle-xmark text-red-400";
+                }
+            });
+        }
+
+        function loadNextQuizQuestion() {
+            activeQuizIdx++;
+            loadQuizQuestion();
+        }
+
+        // Show Final Score Stamp Achievement
+        function showQuizDone() {
+            document.getElementById('quiz-question-card').classList.add('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const doneBox = document.getElementById('quiz-complete-box');
+            document.getElementById('quiz-final-score').textContent = activeQuizScore;
+
+            let stamp = document.getElementById('quiz-achievement-stamp');
+            let comment = "";
+            const ratio = activeQuizScore / 120;
+
+            if (ratio >= 0.8) {
+                stamp.className = "w-32 h-32 rounded-full border-4 border-double border-amber-500 flex items-center justify-center text-amber-400 font-calligraphy text-2xl rotate-12 scale-100 opacity-100 transition-all duration-700 mx-auto select-none bg-[#040809]/85 shadow-md";
+                comment = "🏆 【🏅 大唐詩仙傳人】！恭喜你！你的國學常識簡真無懈可擊，對唐代二十八位詩仙的生平、時代背景與修辭秘密瞭若指掌。大考直接預定滿分！";
+            } else if (ratio >= 0.5) {
+                stamp.className = "w-32 h-32 rounded-full border-4 border-dashed border-[#C9A96E] flex items-center justify-center text-[#C9A96E] font-calligraphy text-2xl rotate-12 scale-100 opacity-100 transition-all duration-700 mx-auto select-none bg-[#040809]/85 shadow-md";
+                comment = "📜 【長安優秀趕考舉子】！底子很轄實，白居易與李白的生平抓得很準，再點點星圖複習一次錯題，進京考試高中狀元非你莫屬！";
+            } else {
+                stamp.className = "w-32 h-32 rounded-full border-4 border-dotted border-stone-500 flex items-center justify-center text-stone-500 font-calligraphy text-2xl rotate-12 scale-100 opacity-100 transition-all duration-700 mx-auto select-none bg-[#040809]/85 shadow-md";
+                comment = "🌾 【初入長安的星際探險萌新】！大唐詩人的故事波瀾壯闊、非常有趣。沒關係，多跟著不屈的劉禹錫和狂放的李白在星圖裡旅行幾次，你也能成為國學大師！";
+            }
+
+            document.getElementById('quiz-achievement-comment').textContent = comment;
+            doneBox.classList.remove('hidden');
+        }
+
+        function resetTriviaQuiz() {
+            activeQuizIdx = 0;
+            activeQuizScore = 0;
+            document.getElementById('quiz-complete-box').classList.add('hidden');
+            loadQuizQuestion();
+        }
+
+        const canvas = document.getElementById('zenCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        let particlesList = [];
+        let rippleList = [];
+        let inkList = [];
+        const maxPetals = 45;
+
+        // Falling Blossom petals
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * w;
+                this.y = -20;
+                this.size = Math.random() * 4 + 2;
+                this.speedX = Math.random() * 1.0 - 0.3;
+                this.speedY = Math.random() * 0.7 + 0.4;
+                // Rich golden petals or soft pink blossom elements
+                this.color = Math.random() < 0.25 ? 'rgba(207, 159, 90, 0.3)' : 'rgba(212, 110, 130, 0.25)';
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = Math.random() * 0.02 - 0.01;
+            }
+            update() {
+                this.x += this.speedX + Math.sin(this.angle) * 0.25;
+                this.y += this.speedY;
+                this.angle += this.spin;
+
+                if (this.y > h || this.x < -10 || this.x > w + 10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size * 2.2, this.size, 0, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Fading ink tracking
+        class InkSpot {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = Math.random() * 12 + 4;
+                this.opacity = 0.25;
+                this.decay = 0.006;
+            }
+            update() {
+                this.opacity -= this.decay;
+                this.radius += 0.05;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(20, 26, 25, ${this.opacity})`; // Dark emerald-pine ink
+                ctx.fill();
+            }
+        }
+
+        // Water Ripple Rings
+        class InkRipple {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 2;
+                this.maxRadius = Math.random() * 60 + 45;
+                this.opacity = 0.35;
+                this.speed = 1.3;
+            }
+            update() {
+                this.radius += this.speed;
+                this.opacity -= 0.006;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(207, 159, 90, ${this.opacity})`; // Glowing gold leaf ring
+                ctx.lineWidth = 1.3;
+                ctx.stroke();
+            }
+        }
+
+        function initZenCanvas() {
+            particlesList = [];
+            rippleList = [];
+            inkList = [];
+            for (let i = 0; i < maxPetals; i++) {
+                particlesList.push(new Petal());
+                particlesList[i].y = Math.random() * h; // Scatter initially
+            }
+        }
+
+        function animateZenCanvas() {
+            ctx.clearRect(0, 0, w, h);
+
+            // Draw falling petals
+            particlesList.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw fading ink trails
+            for (let i = inkList.length - 1; i >= 0; i--) {
+                const spot = inkList[i];
+                spot.update();
+                if (spot.opacity <= 0) {
+                    inkList.splice(i, 1);
+                } else {
+                    spot.draw();
+                }
+            }
+
+            // Draw ripples on clicks
+            for (let i = rippleList.length - 1; i >= 0; i--) {
+                const rip = rippleList[i];
+                rip.update();
+                if (rip.opacity <= 0 || rip.radius >= rip.maxRadius) {
+                    rippleList.splice(i, 1);
+                } else {
+                    rip.draw();
+                }
+            }
+
+            requestAnimationFrame(animateZenCanvas);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (inkList.length < 150 && Math.random() < 0.3) {
+                inkList.push(new InkSpot(e.clientX, e.clientY));
+            }
+        });
+
+        window.addEventListener('click', (e) => {
+            rippleList.push(new InkRipple(e.clientX, e.clientY));
+        });
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            initZenCanvas();
+        });
+
+        window.onload = function() {
+            // Render Initial Early Tang era
+            switchEra('early');
+
+            // Boot Trivia Quiz
+            loadQuizQuestion();
+
+            // Run Zen Canvas Engine
+            initZenCanvas();
+            animateZenCanvas();
+        };
+    </script>
+</body>
+</html>
